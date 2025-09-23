@@ -3,8 +3,8 @@ package httptransport
 import (
 	"context"
 	"net/http"
-	"strconv"
 
+	"sub-aggregator/internal/adapters/inbound/handler"
 	"sub-aggregator/internal/ports/inbound"
 	"sub-aggregator/pkg/logger"
 )
@@ -17,22 +17,16 @@ type Server struct {
 	server *http.Server
 }
 
-type Handler struct {
-	svc    inbound.SubscriptionService
-	logger *logger.CustomLogger
-}
-
-func NewHTTPServer(svc inbound.SubscriptionService, port int, logger *logger.CustomLogger) *Server {
+func NewHTTPServer(svc inbound.SubscriptionService, port string, logger *logger.CustomLogger) *Server {
 	router := newRouter(svc, logger)
-	addr := ":" + strconv.Itoa(port)
 
 	httpServer := &http.Server{
-		Addr:    addr,
+		Addr:    port,
 		Handler: router,
 	}
 
 	return &Server{
-		addr:   addr,
+		addr:   port,
 		router: router,
 		svc:    svc,
 		logger: logger,
@@ -55,37 +49,19 @@ func (s *Server) Shutdown(ctx context.Context) error {
 }
 
 func RegisterRouters(svc inbound.SubscriptionService, router *http.ServeMux, logger *logger.CustomLogger) {
-	h, err := NewHandler(svc, logger)
+	h, err := handler.NewHandler(svc, logger)
 	if err != nil {
 		logger.Error("failed to create handler:", err)
 	}
 
 	logger.Info("Registering routes...")
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /subscriptions", h.getSubs)
-	mux.HandleFunc("POST /subscriptions", h.createSub)
-	mux.HandleFunc("PUT /subscriptions", h.updateSub)
-	mux.HandleFunc("DELETE /subscriptions", h.deleteSub)
+	router.HandleFunc("GET /subscriptions", h.GetSubs)
+	router.HandleFunc("GET /subscriptions/{id}", h.GetSub)
+	router.HandleFunc("POST /subscriptions", h.CreateSub)
+	router.HandleFunc("PUT /subscriptions/{id}", h.UpdateSub)
+	router.HandleFunc("DELETE /subscriptions/{id}", h.DeleteSub)
+	router.HandleFunc("DELETE /subscriptions/total", h.GetSubsTotalPrice)
 
 	logger.Info("Routes registered.")
-}
-
-func NewHandler(svc inbound.SubscriptionService, logger *logger.CustomLogger) (*Handler, error) {
-	return &Handler{
-		svc:    svc,
-		logger: logger,
-	}, nil
-}
-
-func (h *Handler) getSubs(w http.ResponseWriter, r *http.Request) {
-}
-
-func (h *Handler) createSub(w http.ResponseWriter, r *http.Request) {
-}
-
-func (h *Handler) updateSub(w http.ResponseWriter, r *http.Request) {
-}
-
-func (h *Handler) deleteSub(w http.ResponseWriter, r *http.Request) {
 }

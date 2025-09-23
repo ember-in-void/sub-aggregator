@@ -1,7 +1,18 @@
 package app
 
-type App struct{}
+import (
+	"sub-aggregator/internal/ports/outbound"
+	"sub-aggregator/pkg/logger"
+)
 
-func NewApp() *App {
-	return &App{}
+type App struct {
+	db     outbound.SubscriptionRepository
+	logger *logger.CustomLogger
+}
+
+func NewApp(db outbound.SubscriptionRepository, logger *logger.CustomLogger) *App {
+	return &App{
+		db:     db,
+		logger: logger,
+	}
 }
