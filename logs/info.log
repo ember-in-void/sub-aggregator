@@ -1,0 +1,25 @@
+INFO: 2025/09/23 16:04:28 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 16:07:56 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 16:09:15 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:03:27 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:08:17 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:08:17 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:08:17 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:08:17 [/app/internal/adapters/inbound/httptransport/http.go:67] Routes registered.
+INFO: 2025/09/23 17:08:17 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:08:39 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:08:39 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:09:47 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:09:47 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:09:47 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:09:47 [/app/internal/adapters/inbound/httptransport/http.go:67] Routes registered.
+INFO: 2025/09/23 17:09:47 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:13:10 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:13:10 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:13:36 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:13:36 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:13:36 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:13:36 [/app/internal/adapters/inbound/httptransport/http.go:66] Routes registered.
+INFO: 2025/09/23 17:13:36 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:14:19 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:14:19 [/app/cmd/main.go:68] Приложение остановлено корректно.

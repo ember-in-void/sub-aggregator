@@ -1,12 +1,18 @@
-FROM golang:1.23-alpine as builder
+FROM golang:1.23
+
 WORKDIR /app
-COPY . .
+
+RUN apt-get update && apt-get install -y git
+
+COPY go.mod ./
+COPY go.sum ./
 RUN go mod download
 
-# Собираем бинарник
+COPY . .
+
 RUN go build -o sub-aggregator ./cmd
 
-FROM golang:1.23-alpine
-WORKDIR /app
-COPY --from=builder /app/sub-aggregator .
-CMD ["./sub-aggregator"]
+COPY wait-for-it.sh .
+RUN chmod +x wait-for-it.sh
+
+CMD ["./wait-for-it.sh", "postgres:5432", "--", "./sub-aggregator"]
