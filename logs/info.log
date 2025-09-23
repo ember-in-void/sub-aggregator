@@ -23,3 +23,31 @@ INFO: 2025/09/23 17:13:36 [/app/internal/adapters/inbound/httptransport/http.go:
 INFO: 2025/09/23 17:13:36 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
 INFO: 2025/09/23 17:14:19 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
 INFO: 2025/09/23 17:14:19 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:18:02 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:18:02 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:18:02 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:18:02 [/app/internal/adapters/inbound/httptransport/http.go:66] Routes registered.
+INFO: 2025/09/23 17:18:02 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:20:49 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:20:49 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:21:16 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:21:16 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:21:16 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:21:16 [/app/internal/adapters/inbound/httptransport/http.go:66] Routes registered.
+INFO: 2025/09/23 17:21:16 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:23:34 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:23:34 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:23:55 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:23:55 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:23:55 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:23:55 [/app/internal/adapters/inbound/httptransport/http.go:66] Routes registered.
+INFO: 2025/09/23 17:23:55 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:28:58 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:28:58 [/app/cmd/main.go:68] Приложение остановлено корректно.
+INFO: 2025/09/23 17:35:53 [/app/cmd/main.go:25] Logger initialization succed
+INFO: 2025/09/23 17:35:53 [/app/cmd/main.go:38] Connected to PostgreSQL
+INFO: 2025/09/23 17:35:53 [/app/internal/adapters/inbound/httptransport/http.go:57] Registering routes...
+INFO: 2025/09/23 17:35:53 [/app/internal/adapters/inbound/httptransport/http.go:66] Routes registered.
+INFO: 2025/09/23 17:35:53 [/app/cmd/main.go:55] MarketFlow приложение запущено и готово к работе.
+INFO: 2025/09/23 17:36:06 [/app/cmd/main.go:58] Получен сигнал завершения, останавливаем приложение...
+INFO: 2025/09/23 17:36:06 [/app/cmd/main.go:68] Приложение остановлено корректно.

@@ -7,6 +7,10 @@ import (
 	"sub-aggregator/internal/adapters/inbound/handler"
 	"sub-aggregator/internal/ports/inbound"
 	"sub-aggregator/pkg/logger"
+
+	_ "sub-aggregator/internal/docs"
+
+	httpSwagger "github.com/swaggo/http-swagger"
 )
 
 type Server struct {
@@ -55,7 +59,7 @@ func RegisterRouters(svc inbound.SubscriptionService, router *http.ServeMux, log
 	}
 
 	logger.Info("Registering routes...")
-
+	router.Handle("/swagger/", httpSwagger.WrapHandler)
 	router.HandleFunc("GET /subscriptions", h.GetSubs)
 	router.HandleFunc("GET /subscriptions/{id}", h.GetSub)
 	router.HandleFunc("POST /subscriptions", h.CreateSub)

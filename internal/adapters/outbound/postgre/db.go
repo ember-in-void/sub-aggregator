@@ -48,15 +48,18 @@ func (conn *PostgresDB) GetSubs(ctx context.Context) ([]models.Subscription, err
 	var subs []models.Subscription
 	for rows.Next() {
 		var sub models.Subscription
-		var endDate sql.NullString
+		var endDate sql.NullTime
 		if err := rows.Scan(&sub.ID, &sub.ServiceName, &sub.Price, &sub.UserID, &sub.StartDate, &endDate); err != nil {
 			return nil, err
 		}
 		if endDate.Valid {
-			sub.EndDate = &endDate.String
+			sub.EndDate = &endDate.Time
+		} else {
+			sub.EndDate = nil
 		}
 		subs = append(subs, sub)
 	}
+
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
@@ -65,7 +68,7 @@ func (conn *PostgresDB) GetSubs(ctx context.Context) ([]models.Subscription, err
 
 func (conn *PostgresDB) GetSub(ctx context.Context, id uuid.UUID) (models.Subscription, error) {
 	var sub models.Subscription
-	var endDate sql.NullString
+	var endDate sql.NullTime
 	query := `SELECT id, service_name, price, user_id, start_date, end_date FROM subscriptions WHERE id = $1`
 	err := conn.db.QueryRowContext(ctx, query, id).
 		Scan(&sub.ID, &sub.ServiceName, &sub.Price, &sub.UserID, &sub.StartDate, &endDate)
@@ -73,7 +76,7 @@ func (conn *PostgresDB) GetSub(ctx context.Context, id uuid.UUID) (models.Subscr
 		return sub, err
 	}
 	if endDate.Valid {
-		sub.EndDate = &endDate.String
+		sub.EndDate = &endDate.Time
 	}
 	return sub, nil
 }
